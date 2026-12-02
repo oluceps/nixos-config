@@ -19,8 +19,8 @@
         }
       ];
       networking = {
-        # wireless.iwd.enable = true;
-        # wireless.enable = false;
+        wireless.iwd.enable = true;
+        wireless.enable = false;
         useNetworkd = true;
         networkmanager.enable = lib.mkForce false;
         useDHCP = true;
