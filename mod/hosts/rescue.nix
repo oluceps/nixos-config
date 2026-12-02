@@ -31,7 +31,7 @@
       # Match the installed storage stack rather than using the testing kernel,
       # which may not have a compatible ZFS module.
       boot = {
-        kernelPackages = lib.mkForce pkgs.linuxPackages_6_18;
+        kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
         supportedFilesystems = [
           "zfs"
           "btrfs"
