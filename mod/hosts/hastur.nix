@@ -54,7 +54,6 @@
             base
             dev
             plugIn
-            garage
             vxlan-mesh
             unlock-approve
             yggdrasil
@@ -69,12 +68,11 @@
             # xray
             june
             vocat
-            artex
             magpie
             gamepad
             # h3image
             # ipex
-            # scx
+            scx
           ])
         )
         ++ [
