@@ -52,8 +52,15 @@
       };
       # Failed logins never reach pg_stat_activity. Count the server's slot
       # errors even when the exporter cannot open a database connection.
+      # DynamicUser with RuntimeDirectoryPreserve puts files behind /run/private,
+      # which node_exporter cannot traverse between runs.
+      users.groups.postgresql-metrics = { };
+      users.users.postgresql-metrics = {
+        isSystemUser = true;
+        group = "postgresql-metrics";
+      };
       services.prometheus.exporters.node.extraFlags = [
-        "--collector.textfile.directory=/run/postgresql-metrics"
+        "--collector.textfile.directory=/run/postgresql-rejections"
       ];
       systemd.timers.postgresql-rejections = {
         wantedBy = [ "timers.target" ];
@@ -65,9 +72,11 @@
       systemd.services.postgresql-rejections = {
         serviceConfig = {
           Type = "oneshot";
-          DynamicUser = true;
+          User = "postgresql-metrics";
           SupplementaryGroups = [ "systemd-journal" ];
-          RuntimeDirectory = "postgresql-metrics";
+          RuntimeDirectory = "postgresql-rejections";
+          RuntimeDirectoryMode = "0755";
+          UMask = "0022";
           RuntimeDirectoryPreserve = "yes";
           PrivateNetwork = true;
         };
